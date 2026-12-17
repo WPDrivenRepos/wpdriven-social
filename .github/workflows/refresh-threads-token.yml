@@ -1,0 +1,31 @@
+name: Refresh Threads token
+
+# Threads tokens last 60 days. This renews it on the 1st of every month and
+# saves the new one back into the THREADS_TOKEN secret.
+# Needs a secret GH_PAT: a fine-grained token for THIS repo with
+# "Secrets: Read and write" permission.
+
+on:
+  schedule:
+    - cron: "23 4 1 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh and store
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          resp=$(curl -sS --get "https://graph.threads.net/refresh_access_token" \
+            --data-urlencode "grant_type=th_refresh_token" \
+            --data-urlencode "access_token=${THREADS_TOKEN}")
+          new=$(echo "$resp" | python3 -c "import sys,json;print(json.load(sys.stdin).get('access_token',''))")
+          if [ -z "$new" ]; then echo "Refresh failed: $(echo "$resp" | head -c 300)"; exit 1; fi
+          echo "::add-mask::$new"
+          gh secret set THREADS_TOKEN --repo "$REPO" --body "$new"
+          echo "Threads token refreshed."

@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-22-website-mistakes",
+  "publish_at": "2026-12-22T07:45:00-08:00",
+  "note": "SAMPLE: format example. Real copy comes from the content calendar.",
+  "images": [
+    "examples/images/2026-12-22-website-mistakes/1.jpg",
+    "examples/images/2026-12-22-website-mistakes/2.jpg",
+    "examples/images/2026-12-22-website-mistakes/3.jpg",
+    "examples/images/2026-12-22-website-mistakes/4.jpg",
+    "examples/images/2026-12-22-website-mistakes/5.jpg"
+  ],
+  "text": "3 website mistakes that quietly cost San Diego businesses calls.\n\nSwipe through, then check your own site today.\n\nWant a second pair of eyes? Comment SITE and I'll send you a free 3-point check.",
+  "platforms": {
+    "facebook": {},
+    "instagram": {
+      "text": "3 website mistakes that quietly cost San Diego businesses calls 👇\n\nSwipe through, then check your own site today.\n\nComment SITE and I'll send you a free 3-point check.\n\n#SanDiegoSmallBusiness #WebDesign #LocalSEO"
+    },
+    "threads": {
+      "text": "3 website mistakes that quietly cost local businesses calls. Swipe through and check yours today. Comment SITE for a free 3-point check."
+    }
+  }
+}
